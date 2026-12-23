@@ -22,13 +22,26 @@ Ela só liga quando você digita `/focus-skill`. Nunca liga sozinha.
 
 Tempo: cerca de 2 minutos. Precisa do [Claude Code](https://claude.com/claude-code) e do git instalados.
 
-### Opção A: pedir ao Claude (mais fácil)
+### Opção A: prompt de instalação (mais fácil)
 
-Abra o Claude Code e cole:
+Abra o Claude Code, copie o texto abaixo e cole:
 
 ```text
-Instale esta skill para todos os meus projetos, seguindo a seção "Instalação para agentes" do README: https://github.com/thonycsdev/focus-skill
+Instale a skill focus-skill do Claude Code para mim.
+
+Repositório: https://github.com/thonycsdev/focus-skill
+Destino: ~/.claude/skills/focus-skill (vale para todos os meus projetos)
+
+1. Confira se o git está instalado e se o destino está livre. Se já existir algo no destino, pare e me pergunte. Não apague nem sobrescreva nada.
+2. Rode: git clone https://github.com/thonycsdev/focus-skill.git ~/.claude/skills/focus-skill
+3. Confira se ~/.claude/skills/focus-skill/SKILL.md existe e contém a linha "name: focus-skill".
+4. Me mostre um resumo curto do que o SKILL.md faz.
+5. Se algo falhar, me diga a causa e como resolver. Se deu certo, me diga para abrir uma sessão nova e digitar /focus-skill.
+
+Não edite os arquivos da skill e não mude outras configurações.
 ```
+
+Para instalar em um projeto só, abra o Claude Code na pasta do projeto e troque `~/.claude/skills/focus-skill` por `.claude/skills/focus-skill` no prompt.
 
 ### Opção B: um comando no terminal
 
