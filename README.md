@@ -20,38 +20,39 @@ Ela só liga quando você digita `/focus-skill`. Nunca liga sozinha.
 
 ## Instalação para usuários
 
-Tempo: cerca de 2 minutos. Precisa do [Claude Code](https://claude.com/claude-code) instalado.
+Tempo: cerca de 2 minutos. Precisa do [Claude Code](https://claude.com/claude-code) e do git instalados.
 
-### Opção A: para todos os projetos (recomendado)
+### Opção A: pedir ao Claude (mais fácil)
 
-1. Abra o terminal na pasta deste repositório.
-2. Crie a pasta de skills, se ainda não existir:
+Abra o Claude Code e cole:
 
-   ```bash
-   mkdir -p ~/.claude/skills
-   ```
-
-3. Crie o link para a skill:
-
-   ```bash
-   ln -s "$PWD" ~/.claude/skills/focus-skill
-   ```
-
-4. Abra uma sessão nova do Claude Code e digite `/focus-skill`.
-
-Com link simbólico, qualquer mudança neste repositório vale na hora. Não precisa reinstalar.
-
-### Opção B: só em um projeto
-
-Rode dentro da pasta do projeto onde você quer usar a skill. Troque `/caminho/para/focus-skill` pelo caminho deste repositório:
-
-```bash
-mkdir -p .claude/skills
+```text
+Instale esta skill para todos os meus projetos, seguindo a seção "Instalação para agentes" do README: https://github.com/thonycsdev/focus-skill
 ```
 
+### Opção B: um comando no terminal
+
+Para todos os projetos:
+
 ```bash
-ln -s /caminho/para/focus-skill .claude/skills/focus-skill
+git clone https://github.com/thonycsdev/focus-skill.git ~/.claude/skills/focus-skill
 ```
+
+Para um projeto só, rode dentro da pasta do projeto:
+
+```bash
+git clone https://github.com/thonycsdev/focus-skill.git .claude/skills/focus-skill
+```
+
+### Opção C: link simbólico (para quem vai editar a skill)
+
+Se você já baixou o repositório em outra pasta, rode dentro dela:
+
+```bash
+mkdir -p ~/.claude/skills && ln -s "$PWD" ~/.claude/skills/focus-skill
+```
+
+As mudanças que você fizer na pasta valem para a skill instalada, sem reinstalar.
 
 ### Testar
 
@@ -71,13 +72,25 @@ Se o comando não aparecer: confira que existe `~/.claude/skills/focus-skill/SKI
 
 Com o modo ligado, skills de ensino como `learn` não são acionadas sozinhas. Comandos que você mesmo digitar continuam funcionando.
 
+### Atualizar
+
+```bash
+git -C ~/.claude/skills/focus-skill pull
+```
+
 ### Desinstalar
+
+Se instalou com `git clone` (opções A e B), apague a pasta:
+
+```bash
+rm -rf ~/.claude/skills/focus-skill
+```
+
+Se instalou com link simbólico (opção C), apague só o link. Seus arquivos continuam onde estão:
 
 ```bash
 rm ~/.claude/skills/focus-skill
 ```
-
-Isso apaga só o link. Os arquivos deste repositório continuam onde estão.
 
 ---
 
@@ -89,40 +102,41 @@ Instruções para um agente de IA (Claude Code ou outro) instalar esta skill a p
 
 - Instale só se o usuário pediu.
 - Não sobrescreva nada. Se o destino já existe, pare e pergunte ao usuário.
-- Prefira link simbólico a cópia, para que atualizações do repositório valham na hora.
+- Use `git clone` direto no destino. Use link simbólico só se o usuário já tem o repositório em outra pasta e quer editar a skill.
 - Não edite `SKILL.md` durante a instalação.
 
 ### Passos
 
-1. Defina `SRC` como o caminho absoluto deste repositório (a pasta que contém este README e o `SKILL.md`).
-2. Escolha o destino:
+Rode os passos 2 a 4 na mesma sessão de shell, ou defina `DEST` de novo em cada comando.
+
+1. Escolha o destino. Se o usuário não disse, use todos os projetos:
    - todos os projetos: `DEST="$HOME/.claude/skills/focus-skill"`
    - um projeto só: `DEST="<raiz do projeto>/.claude/skills/focus-skill"`
-3. Confira que a origem é válida:
-
-   ```bash
-   test -f "$SRC/SKILL.md" && grep -q '^name: focus-skill$' "$SRC/SKILL.md"
-   ```
-
-4. Confira que o destino está livre. Se já existir, pare e pergunte ao usuário:
+2. Confira que o destino está livre. Se o comando falhar, pare e pergunte ao usuário:
 
    ```bash
    test ! -e "$DEST" && test ! -L "$DEST"
    ```
 
-5. Instale:
+3. Instale:
+
+   ```bash
+   git clone https://github.com/thonycsdev/focus-skill.git "$DEST"
+   ```
+
+   Se o usuário já tem o repositório e quer editar a skill, use o caminho absoluto dele em `SRC`:
 
    ```bash
    mkdir -p "$(dirname "$DEST")" && ln -s "$SRC" "$DEST"
    ```
 
-6. Verifique:
+4. Verifique:
 
    ```bash
-   test -f "$DEST/SKILL.md" && echo "focus-skill instalada em $DEST"
+   grep -q '^name: focus-skill$' "$DEST/SKILL.md" && echo "focus-skill instalada em $DEST"
    ```
 
-7. Diga ao usuário: "Instalada. Abra uma sessão nova e digite `/focus-skill`."
+5. Diga ao usuário: "Instalada. Abra uma sessão nova e digite `/focus-skill`."
 
 ### Como a skill se comporta (para agentes)
 
