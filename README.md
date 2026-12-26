@@ -7,6 +7,7 @@ Skill do Claude Code para estudar com TDAH. Quando ligada, o Claude:
 - fecha cada sessão de exercícios mostrando o objetivo de longo prazo, o que você já percorreu, um parabéns pela conquista e uma frase motivacional ligada a uma personalidade da área (ex.: Física, Albert Einstein)
 - salva o objetivo e as conquistas em `progresso.md`, na sua pasta de estudo, e retoma de onde você parou na próxima sessão
 - oferece páginas HTML para visualizar conteúdo quando ajuda
+- avisa quando há versão nova da skill e pergunta se você quer atualizar
 
 Ela só liga quando você digita `/focus-skill`. Nunca liga sozinha.
 
@@ -16,6 +17,7 @@ Ela só liga quando você digita `/focus-skill`. Nunca liga sozinha.
 |---|---|
 | `SKILL.md` | Instruções da skill (o Claude lê este arquivo) |
 | `assets/page-template.html` | Modelo das páginas HTML de visualização |
+| `scripts/update.sh` | Verifica e aplica atualizações da skill |
 | `references/` | Material extra, carregado só quando necessário |
 
 ---
@@ -95,6 +97,12 @@ Você pode editar ou apagar o arquivo. Se não quiser salvar, peça: "não salve
 
 ### Atualizar
 
+Ao ligar, a skill verifica se há novidades na branch `main` do repositório oficial. Se houver, ela pergunta se você quer atualizar. Nada muda sem o seu "sim". Sem internet, ela liga normalmente.
+
+O Claude Code pode pedir permissão para rodar `scripts/update.sh`.
+
+Se a sua versão ainda não tem essa verificação, ou se preferir atualizar na mão:
+
 ```bash
 git -C ~/.claude/skills/focus-skill pull
 ```
@@ -164,6 +172,7 @@ Rode os passos 2 a 4 na mesma sessão de shell, ou defina `DEST` de novo em cada
 - `disable-model-invocation: true`: o agente nunca deve ligar a skill sozinho. Só o usuário liga, com `/focus-skill`.
 - O argumento (`on`, `off` ou vazio) chega como `$ARGUMENTS`. `off` desliga; qualquer outro valor liga.
 - Depois de `off`, as regras do `SKILL.md` ficam na conversa, mas devem ser ignoradas até o próximo `/focus-skill`.
+- Ao ligar, o agente roda `scripts/update.sh check`. Só roda `scripts/update.sh apply` se o usuário aceitar.
 
 ---
 

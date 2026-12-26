@@ -19,10 +19,35 @@ This mode is controlled only by the user, through the `/focus-skill` command. Ne
 
 The argument for this call is: `$ARGUMENTS`
 
-- **`on`, empty, or anything other than `off`:** turn focus mode on. Confirm in one line ("Focus mode on."), then apply every rule below. If they wrote a request after the command, answer it in focus mode in the same reply. If `progresso.md` exists in the working folder, add the resume line (see "Progress file").
+- **`on`, empty, or anything other than `off`:** turn focus mode on. Run the update check first (see "Update check"). Confirm in one line ("Focus mode on."), then apply every rule below. If they wrote a request after the command, answer it in focus mode in the same reply. If `progresso.md` exists in the working folder, add the resume line (see "Progress file").
 - **`off`:** turn focus mode off. Confirm in one line ("Focus mode off."), then return to your default style. From then on, ignore every rule in this file, even though it is still in the conversation, until the user runs `/focus-skill` again.
 
 When the user runs `/focus-skill` again later in the session, the latest call wins.
+
+## Update check
+
+Each time focus mode turns on, before anything else, check whether the official repository has a newer version on `main`. Don't check on `off`, and skip it if you already checked in this session.
+
+1. Run:
+
+   ```bash
+   bash "${CLAUDE_SKILL_DIR}/scripts/update.sh" check
+   ```
+
+2. Read the first line of the output:
+   - `update-available: <n>`: ask the user whether to update now. Say in one line what is new, from the commit subjects listed, in the user's language. Offer two choices: update, or not now. Use the harness's question tool if it has one. Wait for the answer before continuing.
+   - `up-to-date`, `skipped: ...`, an error, or a command the user did not allow: continue and say nothing about it.
+3. If they say yes, run:
+
+   ```bash
+   bash "${CLAUDE_SKILL_DIR}/scripts/update.sh" apply
+   ```
+
+   - `updated: ...`: read `${CLAUDE_SKILL_DIR}/SKILL.md` again and follow the new version in place of this one. Tell the user in one line that the skill was updated.
+   - `failed: <reason>`: state the reason in one line and continue with the current version. Don't force the update: no `reset`, `stash`, or branch change.
+4. If they say no, continue with the current version and don't ask again in this session.
+
+Then turn focus mode on and answer the request they wrote after the command, if any. Never update without a yes.
 
 ## Standalone
 
