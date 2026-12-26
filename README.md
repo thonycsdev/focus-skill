@@ -4,6 +4,8 @@ Skill do Claude Code para estudar com TDAH. Quando ligada, o Claude:
 
 - responde em formato que dá para agir: próxima ação primeiro, passos numerados, até 5 itens por lista
 - ensina qualquer assunto: revisa exercícios, dá dicas em níveis, nunca entrega a resposta antes de você tentar
+- fecha cada sessão de exercícios mostrando o objetivo de longo prazo, o que você já percorreu, um parabéns pela conquista e uma frase motivacional ligada a uma personalidade da área (ex.: Física, Albert Einstein)
+- salva o objetivo e as conquistas em `progresso.md`, na sua pasta de estudo, e retoma de onde você parou na próxima sessão
 - oferece páginas HTML para visualizar conteúdo quando ajuda
 
 Ela só liga quando você digita `/focus-skill`. Nunca liga sozinha.
@@ -84,6 +86,12 @@ Se o comando não aparecer: confira que existe `~/.claude/skills/focus-skill/SKI
 | `/focus-skill off` | Desliga e volta ao estilo normal |
 
 Com o modo ligado, skills de ensino como `learn` não são acionadas sozinhas. Comandos que você mesmo digitar continuam funcionando.
+
+### Seu progresso
+
+O arquivo `progresso.md` é criado no fim da primeira sessão de exercícios, na pasta em que você abriu o Claude Code. Para retomar, abra o Claude Code na mesma pasta e digite `/focus-skill`.
+
+Você pode editar ou apagar o arquivo. Se não quiser salvar, peça: "não salve meu progresso". Se a pasta for um repositório git e você não quiser publicar o arquivo, adicione `progresso.md` ao `.gitignore`.
 
 ### Atualizar
 
